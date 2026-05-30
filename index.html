@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balaji Jewellery Shop - Premium Gold & Diamond Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shine {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+        
+        .sparkle {
+            animation: sparkle 2s infinite;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .shine-effect {
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent);
+            background-size: 200px 100%;
+            animation: shine 2s infinite;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #9333ea, #7c3aed, #6366f1);
+        }
+        
+        .gradient-purple {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-100 min-h-full">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-purple-800 to-indigo-800 shadow-2xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-3xl font-bold text-purple-200 text-shadow">
+                        <i class="fas fa-gem mr-2 sparkle"></i>
+                        <span class="shine-effect">BALAJI JEWELLERY SHOP</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showSection('home')" class="text-purple-200 hover:text-purple-100 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-purple-700">Home</a>
+                        <a href="#" onclick="showSection('products')" class="text-purple-200 hover:text-purple-100 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-purple-700">Products</a>
+                        <a href="#" onclick="showSection('about')" class="text-purple-200 hover:text-purple-100 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-purple-700">About Us</a>
+                        <a href="#" onclick="showSection('reviews')" class="text-purple-200 hover:text-purple-100 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-purple-700">Reviews</a>
+                        <a href="#" onclick="showSection('contact')" class="text-purple-200 hover:text-purple-100 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:bg-purple-700">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('cart')" class="text-purple-200 hover:text-purple-100 relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-pink-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="loginBtn" onclick="showSection('login')" class="bg-purple-500 hover:bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300">Login</button>
+                    <button id="logoutBtn" onclick="logout()" class="bg-purple-500 hover:bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 hidden">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <div id="home" class="section">
+        <!-- Hero Section -->
+        <div class="relative h-96 bg-gradient-to-r from-purple-900 via-indigo-800 to-purple-900 overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <div class="relative z-10 flex items-center justify-center h-full text-center">
+                <div class="text-white">
+                    <h1 class="text-6xl font-bold mb-4 text-shadow float">
+                        <i class="fas fa-crown text-purple-400 sparkle mr-4"></i>
+                        Welcome to Balaji Jewellery Shop
+                        <i class="fas fa-gem text-purple-400 sparkle ml-4"></i>
+                    </h1>
+                    <p class="text-xl mb-8 text-purple-200">Discover Exquisite Gold, Diamond & Silver Collections</p>
+                    <button onclick="showSection('products')" class="gradient-gold text-white px-8 py-3 rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-lg">
+                        Explore Collection <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Animated Sparkles -->
+            <div class="absolute top-10 left-10 text-purple-400 text-2xl sparkle"><i class="fas fa-star"></i></div>
+            <div class="absolute top-20 right-20 text-purple-400 text-xl sparkle" style="animation-delay: 0.5s;"><i class="fas fa-star"></i></div>
+            <div class="absolute bottom-20 left-20 text-purple-400 text-lg sparkle" style="animation-delay: 1s;"><i class="fas fa-star"></i></div>
+            <div class="absolute bottom-10 right-10 text-purple-400 text-2xl sparkle" style="animation-delay: 1.5s;"><i class="fas fa-star"></i></div>
+        </div>
+
+        <!-- Featured Categories -->
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center text-purple-900 mb-12">Our Premium Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:scale-105 transition-all duration-300 float">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-ring text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">Gold Jewelry</h3>
+                        <p class="text-gray-600">Exquisite handcrafted gold ornaments for every occasion</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:scale-105 transition-all duration-300 float" style="animation-delay: 0.2s;">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-gem text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">Diamond Collection</h3>
+                        <p class="text-gray-600">Brilliant diamonds that capture light and hearts</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:scale-105 transition-all duration-300 float" style="animation-delay: 0.4s;">
+                    <div class="h-48 bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center">
+                        <i class="fas fa-necklace text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">Silver Ornaments</h3>
+                        <p class="text-gray-600">Elegant silver pieces for contemporary style</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="products" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-4xl font-bold text-purple-900">Our Products</h2>
+                <button id="addProductBtn" onclick="showAddProduct()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hidden">
+                    <i class="fas fa-plus mr-2"></i>Add Product
+                </button>
+            </div>
+            
+            <!-- Product Filters -->
+            <div class="mb-8 flex flex-wrap gap-4">
+                <button onclick="filterProducts('all')" class="filter-btn bg-purple-600 text-white px-4 py-2 rounded-lg">All</button>
+                <button onclick="filterProducts('rings')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Rings</button>
+                <button onclick="filterProducts('necklaces')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Necklaces</button>
+                <button onclick="filterProducts('earrings')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Earrings</button>
+                <button onclick="filterProducts('bracelets')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Bracelets</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div id="addProductModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+                <h3 class="text-2xl font-bold text-purple-900 mb-6">Add New Product</h3>
+                <form id="addProductForm">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Product Name</label>
+                        <input type="text" id="productName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Category</label>
+                        <select id="productCategory" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                            <option value="rings">Rings</option>
+                            <option value="necklaces">Necklaces</option>
+                            <option value="earrings">Earrings</option>
+                            <option value="bracelets">Bracelets</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Price (₹)</label>
+                        <input type="number" id="productPrice" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
+                        <textarea id="productDescription" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" rows="3" required></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="hideAddProduct()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">Cancel</button>
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">Add Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-purple-900 mb-8">About Balaji Jewellery Shop</h2>
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-lg text-gray-700 mb-8">
+                        Established with a vision to bring the finest jewelry to our customers, Balaji Jewellery Shop has been a trusted name in the jewelry industry for over two decades. We specialize in exquisite gold, diamond, and silver ornaments that blend traditional craftsmanship with contemporary designs.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="bg-purple-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-award text-3xl text-purple-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-purple-900 mb-2">Quality Assurance</h3>
+                            <p class="text-gray-600">Every piece is crafted with precision and certified for authenticity</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-purple-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-users text-3xl text-purple-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-purple-900 mb-2">Expert Craftsmen</h3>
+                            <p class="text-gray-600">Our skilled artisans bring decades of experience to every creation</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-purple-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-heart text-3xl text-purple-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-purple-900 mb-2">Customer Satisfaction</h3>
+                            <p class="text-gray-600">Your happiness is our priority with lifetime service guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div id="reviews" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center text-purple-900 mb-12">Customer Reviews</h2>
+            
+            <!-- Add Review Form -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8 max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold text-purple-900 mb-4">Share Your Experience</h3>
+                <form id="reviewForm">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Your Name</label>
+                        <input type="text" id="reviewerName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Rating</label>
+                        <div class="flex space-x-1">
+                            <button type="button" class="star-btn text-2xl text-gray-300" data-rating="1">★</button>
+                            <button type="button" class="star-btn text-2xl text-gray-300" data-rating="2">★</button>
+                            <button type="button" class="star-btn text-2xl text-gray-300" data-rating="3">★</button>
+                            <button type="button" class="star-btn text-2xl text-gray-300" data-rating="4">★</button>
+                            <button type="button" class="star-btn text-2xl text-gray-300" data-rating="5">★</button>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Your Review</label>
+                        <textarea id="reviewText" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold">Submit Review</button>
+                </form>
+            </div>
+
+            <!-- Reviews Display -->
+            <div id="reviewsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reviews will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center text-purple-900 mb-12">Contact Us</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-900 mb-6">Get in Touch</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Address</p>
+                                <p class="text-gray-600">Valsad, Gujarat, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-purple-600 text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <p class="text-gray-600">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-purple-600 text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-gray-600">info@balajijewellery.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-purple-600 text-xl mr-4"></i>
+                            <div>
+                                <p class="font-semibold">Business Hours</p>
+                                <p class="text-gray-600">Mon - Sat: 10:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold text-purple-900 mb-4">Find Us</h4>
+                        <div class="bg-gray-200 rounded-lg h-64 overflow-hidden">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59066.91939917413!2d72.89308!3d20.59854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0ce4c8c5d1e1d%3A0x7d0a0b0b0b0b0b0b!2sValsad%2C%20Gujarat%2C%20India!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'h-64 bg-gray-200 rounded-lg flex items-center justify-center\'><div class=\'text-center\'><i class=\'fas fa-map-marked-alt text-4xl text-purple-600 mb-2\'></i><p class=\'text-gray-600\'>Valsad, Gujarat</p><p class=\'text-sm text-gray-500\'>20.5985° N, 72.9289° E</p></div></div>';">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-900 mb-6">Send us a Message</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                            <input type="text" id="contactName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="contactEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Phone</label>
+                            <input type="tel" id="contactPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Message</label>
+                            <textarea id="contactMessage" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-300">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="login" class="section hidden">
+        <div class="min-h-96 flex items-center justify-center py-12">
+            <div class="max-w-md w-full mx-4">
+                <div class="bg-white rounded-xl shadow-2xl p-8">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-gem text-4xl text-purple-600 mb-4"></i>
+                        <h2 class="text-3xl font-bold text-purple-900">Welcome Back</h2>
+                        <p class="text-gray-600">Sign in to your account</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="loginEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" id="loginPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-300">
+                            Sign In
+                        </button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <p class="text-gray-600">Don't have an account? 
+                            <button onclick="showSection('register')" class="text-purple-600 hover:text-purple-700 font-semibold">Sign up</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Section -->
+    <div id="register" class="section hidden">
+        <div class="min-h-96 flex items-center justify-center py-12">
+            <div class="max-w-md w-full mx-4">
+                <div class="bg-white rounded-xl shadow-2xl p-8">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-user-plus text-4xl text-purple-600 mb-4"></i>
+                        <h2 class="text-3xl font-bold text-purple-900">Create Account</h2>
+                        <p class="text-gray-600">Join our jewelry family</p>
+                    </div>
+                    <form id="registerForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                            <input type="text" id="registerName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="registerEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Phone</label>
+                            <input type="tel" id="registerPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" id="registerPassword" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-300">
+                            Create Account
+                        </button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <p class="text-gray-600">Already have an account? 
+                            <button onclick="showSection('login')" class="text-purple-600 hover:text-purple-700 font-semibold">Sign in</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div id="cart" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <h2 class="text-4xl font-bold text-purple-900 mb-8">Shopping Cart</h2>
+            <div id="cartItems" class="bg-white rounded-xl shadow-lg p-6">
+                <!-- Cart items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 max-h-96 overflow-y-auto">
+            <h3 class="text-2xl font-bold text-purple-900 mb-6">Checkout</h3>
+            <form id="checkoutForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                    <input type="text" id="customerName" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="customerEmail" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Phone</label>
+                    <input type="tel" id="customerPhone" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Address</label>
+                    <textarea id="customerAddress" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" rows="3" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Payment Method</label>
+                    <select id="paymentMethod" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-purple-500" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="upi">UPI Payment</option>
+                        <option value="netbanking">Net Banking</option>
+                    </select>
+                </div>
+                <div id="totalAmount" class="mb-6 p-4 bg-purple-50 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold">Total Amount:</span>
+                        <span id="finalTotal" class="text-2xl font-bold text-purple-600">₹0</span>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="hideCheckout()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">Cancel</button>
+                    <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg">Proceed to Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-lg w-full mx-4 max-h-96 overflow-y-auto">
+            <div id="receiptContent">
+                <!-- Receipt content will be generated here -->
+            </div>
+            <div class="flex justify-center space-x-4 mt-6">
+                <button onclick="printReceipt()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg">
+                    <i class="fas fa-print mr-2"></i>Print Receipt
+                </button>
+                <button onclick="hideReceipt()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-purple-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <i class="fas fa-gem mr-2"></i>Balaji Jewellery Shop
+                    </h3>
+                    <p class="text-purple-200">Your trusted partner for exquisite jewelry since decades.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showSection('home')" class="text-purple-200 hover:text-white">Home</a></li>
+                        <li><a href="#" onclick="showSection('products')" class="text-purple-200 hover:text-white">Products</a></li>
+                        <li><a href="#" onclick="showSection('about')" class="text-purple-200 hover:text-white">About Us</a></li>
+                        <li><a href="#" onclick="showSection('contact')" class="text-purple-200 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-purple-200 hover:text-white">Gold Jewelry</a></li>
+                        <li><a href="#" class="text-purple-200 hover:text-white">Diamond Collection</a></li>
+                        <li><a href="#" class="text-purple-200 hover:text-white">Silver Ornaments</a></li>
+                        <li><a href="#" class="text-purple-200 hover:text-white">Wedding Collection</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-purple-200 hover:text-white text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-purple-200 hover:text-white text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-purple-200 hover:text-white text-2xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-purple-200 hover:text-white text-2xl"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-purple-800 mt-8 pt-8 text-center">
+                <p class="text-purple-200">&copy; 2024 Balaji Jewellery Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let products = [
+            {
+                id: 1,
+                name: "Golden Rose Ring",
+                category: "rings",
+                price: 25000,
+                description: "Elegant 18k gold ring with rose design",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=300&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Diamond Necklace",
+                category: "necklaces",
+                price: 150000,
+                description: "Stunning diamond necklace with premium stones",
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Pearl Earrings",
+                category: "earrings",
+                price: 35000,
+                description: "Classic pearl earrings with gold setting",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=300&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Gold Bracelet",
+                category: "bracelets",
+                price: 45000,
+                description: "Traditional gold bracelet with intricate patterns",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=300&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Emerald Ring",
+                category: "rings",
+                price: 85000,
+                description: "Stunning emerald ring with diamond accents",
+                image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=300&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Ruby Necklace Set",
+                category: "necklaces",
+                price: 120000,
+                description: "Traditional ruby necklace with matching earrings",
+                image: "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=400&h=300&fit=crop"
+            }
+        ];
+        let cart = [];
+        let reviews = [
+            {
+                id: 1,
+                name: "Priya Sharma",
+                rating: 5,
+                text: "Absolutely beautiful jewelry! The quality is exceptional and the service is outstanding.",
+                date: "2024-01-15"
+            },
+            {
+                id: 2,
+                name: "Rajesh Patel",
+                rating: 5,
+                text: "Bought my wife's wedding jewelry here. Perfect craftsmanship and great prices!",
+                date: "2024-01-10"
+            }
+        ];
+        let selectedRating = 0;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            loadReviews();
+            loadCart();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (email && password) {
+                    currentUser = { email: email, name: email.split('@')[0] };
+                    updateAuthUI();
+                    showSection('home');
+                    showNotification('Login successful!', 'success');
+                }
+            });
+
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const phone = document.getElementById('registerPhone').value;
+                const password = document.getElementById('registerPassword').value;
+                
+                if (name && email && phone && password) {
+                    currentUser = { email: email, name: name, phone: phone };
+                    updateAuthUI();
+                    showSection('home');
+                    showNotification('Account created successfully!', 'success');
+                }
+            });
+
+            // Add product form
+            document.getElementById('addProductForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('productName').value;
+                const category = document.getElementById('productCategory').value;
+                const price = parseInt(document.getElementById('productPrice').value);
+                const description = document.getElementById('productDescription').value;
+                
+                const newProduct = {
+                    id: products.length + 1,
+                    name: name,
+                    category: category,
+                    price: price,
+                    description: description,
+                    image: getCategoryIcon(category)
+                };
+                
+                products.push(newProduct);
+                loadProducts();
+                hideAddProduct();
+                showNotification('Product added successfully!', 'success');
+            });
+
+            // Review form
+            document.getElementById('reviewForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('reviewerName').value;
+                const text = document.getElementById('reviewText').value;
+                
+                if (selectedRating === 0) {
+                    showNotification('Please select a rating', 'error');
+                    return;
+                }
+                
+                const newReview = {
+                    id: reviews.length + 1,
+                    name: name,
+                    rating: selectedRating,
+                    text: text,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                reviews.unshift(newReview);
+                loadReviews();
+                document.getElementById('reviewForm').reset();
+                resetStars();
+                showNotification('Review submitted successfully!', 'success');
+            });
+
+            // Contact form
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Message sent successfully! We will get back to you soon.', 'success');
+                document.getElementById('contactForm').reset();
+            });
+
+            // Star rating
+            document.querySelectorAll('.star-btn').forEach(star => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.dataset.rating);
+                    updateStars();
+                });
+            });
+
+            // Checkout form
+            document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processPayment();
+            });
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionName).classList.remove('hidden');
+        }
+
+        // Update authentication UI
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const addProductBtn = document.getElementById('addProductBtn');
+            
+            if (currentUser) {
+                loginBtn.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.textContent = `Logout (${currentUser.name})`;
+                addProductBtn.classList.remove('hidden');
+            } else {
+                loginBtn.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                addProductBtn.classList.add('hidden');
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            updateAuthUI();
+            showSection('home');
+            showNotification('Logged out successfully!', 'success');
+        }
+
+        // Load products
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                grid.appendChild(productCard);
+            });
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-lg overflow-hidden hover:scale-105 transition-all duration-300 product-card';
+            card.dataset.category = product.category;
+            
+            card.innerHTML = `
+                <div class="h-48 overflow-hidden">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300" onerror="this.src=''; this.alt='Image failed to load'; this.parentElement.innerHTML='<div class=\'h-48 bg-gradient-to-br from-purple-100 to-pink-200 flex items-center justify-center\'><span class=\'text-6xl\'>${getCategoryIcon(product.category)}</span></div>';">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">${product.name}</h3>
+                    <p class="text-gray-600 mb-4">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">₹${product.price.toLocaleString()}</span>
+                        <button onclick="addToCart(${product.id})" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-all duration-300">
+                            <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                    ${currentUser ? `
+                        <div class="mt-4 flex space-x-2">
+                            <button onclick="editProduct(${product.id})" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                                <i class="fas fa-trash mr-1"></i>Delete
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.className = 'filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg';
+            });
+            event.target.className = 'filter-btn bg-purple-600 text-white px-4 py-2 rounded-lg';
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                updateCartCount();
+                loadCart(); // Refresh cart display immediately
+                showNotification('Product added to cart!', 'success');
+            }
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Load cart
+        function loadCart() {
+            const cartContainer = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-xl text-gray-500">Your cart is empty</p>
+                        <button onclick="showSection('products')" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg">
+                            Continue Shopping
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let cartHTML = '<div class="space-y-4">';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="flex items-center justify-between p-4 border rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-200 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">${getCategoryIcon(item.category)}</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-purple-900">${item.name}</h4>
+                                <p class="text-gray-600">₹${item.price.toLocaleString()} each</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                                <span class="font-semibold w-8 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-purple-600">₹${itemTotal.toLocaleString()}</p>
+                                <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm">
+                                    <i class="fas fa-trash mr-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartHTML += `
+                </div>
+                <div class="border-t pt-4 mt-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xl font-bold">Total: ₹${total.toLocaleString()}</span>
+                        <div class="space-x-4">
+                            <button onclick="clearCart()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                                Clear Cart
+                            </button>
+                            <button onclick="showCheckout()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            cartContainer.innerHTML = cartHTML;
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartCount();
+                    loadCart();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            loadCart();
+            showNotification('Item removed from cart', 'success');
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                updateCartCount();
+                loadCart();
+                showNotification('Cart cleared', 'success');
+            }
+        }
+
+        // Show checkout
+        function showCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('finalTotal').textContent = `₹${total.toLocaleString()}`;
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        // Hide checkout
+        function hideCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.getElementById('checkoutForm').reset();
+        }
+
+        // Process payment
+        function processPayment() {
+            const customerName = document.getElementById('customerName').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const customerAddress = document.getElementById('customerAddress').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderNumber = 'BJS' + Date.now();
+            const orderDate = new Date().toLocaleDateString();
+            
+            // Generate receipt
+            generateReceipt({
+                orderNumber,
+                orderDate,
+                customerName,
+                customerEmail,
+                customerPhone,
+                customerAddress,
+                paymentMethod,
+                items: [...cart],
+                total
+            });
+            
+            // Clear cart and close checkout
+            cart = [];
+            updateCartCount();
+            loadCart();
+            hideCheckout();
+            
+            showNotification('Payment successful! Receipt generated.', 'success');
+        }
+
+        // Generate receipt
+        function generateReceipt(orderData) {
+            let receiptHTML = `
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-purple-900 mb-2">
+                        <i class="fas fa-gem mr-2"></i>Balaji Jewellery Shop
+                    </h2>
+                    <p class="text-gray-600">Valsad, Gujarat, India</p>
+                    <p class="text-gray-600">Phone: +91 98765 43210</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold text-purple-900">PURCHASE RECEIPT</h3>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p><strong>Order Number:</strong> ${orderData.orderNumber}</p>
+                            <p><strong>Date:</strong> ${orderData.orderDate}</p>
+                            <p><strong>Payment Method:</strong> ${getPaymentMethodName(orderData.paymentMethod)}</p>
+                        </div>
+                        <div>
+                            <p><strong>Customer:</strong> ${orderData.customerName}</p>
+                            <p><strong>Email:</strong> ${orderData.customerEmail}</p>
+                            <p><strong>Phone:</strong> ${orderData.customerPhone}</p>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-sm"><strong>Address:</strong> ${orderData.customerAddress}</p>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="mb-4">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Item</th>
+                                <th class="text-center py-2">Qty</th>
+                                <th class="text-right py-2">Price</th>
+                                <th class="text-right py-2">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            orderData.items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                receiptHTML += `
+                    <tr class="border-b">
+                        <td class="py-2">${item.name}</td>
+                        <td class="text-center py-2">${item.quantity}</td>
+                        <td class="text-right py-2">₹${item.price.toLocaleString()}</td>
+                        <td class="text-right py-2">₹${itemTotal.toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            
+            receiptHTML += `
+                        </tbody>
+                    </table>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="text-right mb-4">
+                    <p class="text-xl font-bold text-purple-900">
+                        Total Amount: ₹${orderData.total.toLocaleString()}
+                    </p>
+                </div>
+                
+                <div class="text-center text-sm text-gray-600 mt-6">
+                    <p>Thank you for shopping with us!</p>
+                    <p>For any queries, contact us at info@balajijewellery.com</p>
+                </div>
+            `;
+            
+            document.getElementById('receiptContent').innerHTML = receiptHTML;
+            document.getElementById('receiptModal').classList.remove('hidden');
+        }
+
+        // Get payment method name
+        function getPaymentMethodName(method) {
+            const methods = {
+                'cash': 'Cash on Delivery',
+                'card': 'Credit/Debit Card',
+                'upi': 'UPI Payment',
+                'netbanking': 'Net Banking'
+            };
+            return methods[method] || method;
+        }
+
+        // Hide receipt
+        function hideReceipt() {
+            document.getElementById('receiptModal').classList.add('hidden');
+        }
+
+        // Print receipt
+        function printReceipt() {
+            const receiptContent = document.getElementById('receiptContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Receipt - Balaji Jewellery Shop</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            .text-center { text-align: center; }
+                            .text-right { text-align: right; }
+                            .font-bold { font-weight: bold; }
+                            .mb-2 { margin-bottom: 8px; }
+                            .mb-4 { margin-bottom: 16px; }
+                            .mb-6 { margin-bottom: 24px; }
+                            .mt-2 { margin-top: 8px; }
+                            .mt-4 { margin-top: 16px; }
+                            .mt-6 { margin-top: 24px; }
+                            .my-4 { margin: 16px 0; }
+                            .py-2 { padding: 8px 0; }
+                            .grid { display: grid; }
+                            .grid-cols-2 { grid-template-columns: 1fr 1fr; }
+                            .gap-4 { gap: 16px; }
+                            table { width: 100%; border-collapse: collapse; }
+                            th, td { border-bottom: 1px solid #ddd; padding: 8px; }
+                            th { background-color: #f5f5f5; }
+                            hr { border: none; border-top: 1px solid #ddd; }
+                            .text-purple-900 { color: #581c87; }
+                            .text-gray-600 { color: #6b7280; }
+                            .text-sm { font-size: 14px; }
+                            .text-xl { font-size: 20px; }
+                            .text-2xl { font-size: 24px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${receiptContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Get category icon
+        function getCategoryIcon(category) {
+            const icons = {
+                rings: '💍',
+                necklaces: '💎',
+                earrings: '👂',
+                bracelets: '📿'
+            };
+            return icons[category] || '💎';
+        }
+
+        // Show add product modal
+        function showAddProduct() {
+            if (!currentUser) {
+                showNotification('Please login to add products', 'error');
+                return;
+            }
+            document.getElementById('addProductModal').classList.remove('hidden');
+        }
+
+        // Hide add product modal
+        function hideAddProduct() {
+            document.getElementById('addProductModal').classList.add('hidden');
+            document.getElementById('addProductForm').reset();
+        }
+
+        // Edit product
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productDescription').value = product.description;
+                showAddProduct();
+                
+                // Remove the product temporarily for editing
+                products = products.filter(p => p.id !== productId);
+            }
+        }
+
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products = products.filter(p => p.id !== productId);
+                loadProducts();
+                showNotification('Product deleted successfully!', 'success');
+            }
+        }
+
+        // Load reviews
+        function loadReviews() {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const reviewCard = createReviewCard(review);
+                container.appendChild(reviewCard);
+            });
+        }
+
+        // Create review card
+        function createReviewCard(review) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-lg p-6';
+            
+            const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+            
+            card.innerHTML = `
+                <div class="flex items-center mb-4">
+                    <div class="bg-purple-100 rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-purple-900">${review.name}</h4>
+                        <div class="text-purple-500">${stars}</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4">${review.text}</p>
+                <p class="text-sm text-gray-500">${new Date(review.date).toLocaleDateString()}</p>
+            `;
+            
+            return card;
+        }
+
+        // Update stars
+        function updateStars() {
+            document.querySelectorAll('.star-btn').forEach((star, index) => {
+                if (index < selectedRating) {
+                    star.className = 'star-btn text-2xl text-purple-500';
+                } else {
+                    star.className = 'star-btn text-2xl text-gray-300';
+                }
+            });
+        }
+
+        // Reset stars
+        function resetStars() {
+            selectedRating = 0;
+            updateStars();
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg text-white font-semibold ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98df95b4978d442a',t:'MTc2MDM2NjM1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
